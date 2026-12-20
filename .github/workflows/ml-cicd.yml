@@ -2,28 +2,21 @@ name: ML CI-CD Pipeline
 
 "on":
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
   train:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Install dependencies
         run: pip install -r requirements.txt
-
       - name: Train model
         run: python model.py
-
       - name: Upload model
         uses: actions/upload-artifact@v4
         with:
@@ -34,22 +27,15 @@ jobs:
     needs: train
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Download model
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: iris-model
-
       - name: Test model
         run: python test_model.py
 
@@ -57,13 +43,11 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Download model
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: iris-model
-
       - name: Verify model
         run: test -s iris_model.pkl
-
       - name: Simulate deployment
-          run: 'echo "PASS: Model deployment simulation successful"'
+        run: |
+          echo 'PASS: Model deployment simulation successful'
