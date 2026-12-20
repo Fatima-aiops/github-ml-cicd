@@ -66,4 +66,4 @@ jobs:
         run: test -s iris_model.pkl
 
       - name: Simulate deployment
-        run: echo "PASS: Model deployment simulation successful"
+          run: 'echo "PASS: Model deployment simulation successful"'
